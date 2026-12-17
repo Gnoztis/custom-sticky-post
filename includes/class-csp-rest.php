@@ -54,11 +54,15 @@ final class CSP_REST {
     }
 
     /**
-     * Only an administrator may move the pinned post — the rule of the meta box
-     * and of its save handler.
+     * Who may move the pinned post through the API: an editor.
+     *
+     * edit_others_posts is the editor's capability — it picks one post for the
+     * whole site out of the posts of all authors, which is exactly the editor's
+     * job. Administrators have it too; authors, contributors and subscribers do
+     * not, and neither does anyone without the role.
      */
     public static function can(): bool {
-        return current_user_can( 'manage_options' );
+        return current_user_can( 'edit_others_posts' );
     }
 
     /**
@@ -91,6 +95,10 @@ final class CSP_REST {
 
         if ( 'post' !== $post->post_type ) {
             return new WP_Error( 'csp_wrong_type', __( 'Закрепить можно только запись.', 'custom-sticky-post' ), array( 'status' => 400 ) );
+        }
+
+        if ( ! current_user_can( 'edit_post', $post_id ) ) {
+            return new WP_Error( 'csp_forbidden', __( 'Нет права редактировать эту запись.', 'custom-sticky-post' ), array( 'status' => 403 ) );
         }
 
         if ( 'publish' !== $post->post_status ) {

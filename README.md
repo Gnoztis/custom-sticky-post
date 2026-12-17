@@ -146,7 +146,7 @@ GPL-2.0-or-later.
 Ответ: `{"post_id":123,"title":"…","link":"…","date":"…"}`, а когда закреплённой
 записи нет — `{"post_id":0}`.
 
-Право — `manage_options`, как у чекбокса в редакторе. Авторизация обычная для
+Право — `edit_others_posts`: через API закреплять может редактор (и администратор), автор — нет. Авторизация обычная для
 WordPress REST: cookie + nonce (`X-WP-Nonce`) или Application Password.
 
 ```bash

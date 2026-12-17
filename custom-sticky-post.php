@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom Sticky Post
  * Description: Закрепление одного поста (только для админов). Совместим с PHP 8.4+ и WordPress 7.0+.
- * Version:           3.5.10
+ * Version:           3.6.0
  * Author:      Gnostis
  * Author URI:  https://github.com/Gnoztis
  * License:     GPL-2.0-or-later
@@ -24,11 +24,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Plugin constants. The version is declared once here and repeated only in the
  * plugin header above; both must match the release tag.
  */
-define( 'CUSTOM_STICKY_VERSION', '3.5.10' );
+define( 'CUSTOM_STICKY_VERSION', '3.6.0' );
 define( 'CUSTOM_STICKY_PLUGIN_FILE', __FILE__ );
 define( 'CUSTOM_STICKY_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once CUSTOM_STICKY_PLUGIN_DIR . 'includes/class-csp-github-updater.php';
+require_once CUSTOM_STICKY_PLUGIN_DIR . 'includes/class-csp-rest.php';
+
+CSP_REST::register();
 
 /**
  * Requirements check.

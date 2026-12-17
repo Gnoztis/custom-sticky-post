@@ -131,3 +131,31 @@ add_filter( 'csp_github_token', function () { return '…'; } );
 ## Лицензия
 
 GPL-2.0-or-later.
+
+
+## REST API
+
+Закреплённой записью можно управлять не только флажком в редакторе:
+
+| Метод | Адрес | Что делает |
+| --- | --- | --- |
+| `GET` | `/wp-json/custom-sticky/v1/sticky` | текущая закреплённая запись |
+| `POST` | `/wp-json/custom-sticky/v1/sticky` | закрепить запись, тело `{"post_id": 123}` |
+| `DELETE` | `/wp-json/custom-sticky/v1/sticky` | снять закрепление |
+
+Ответ: `{"post_id":123,"title":"…","link":"…","date":"…"}`, а когда закреплённой
+записи нет — `{"post_id":0}`.
+
+Право — `manage_options`, как у чекбокса в редакторе. Авторизация обычная для
+WordPress REST: cookie + nonce (`X-WP-Nonce`) или Application Password.
+
+```bash
+curl -u user:app-password -X POST \
+  https://example.com/wp-json/custom-sticky/v1/sticky \
+  -H "Content-Type: application/json" -d '{"post_id":123}'
+```
+
+Ошибки: 400 — некорректный ID или не запись, 404 — записи нет, 409 — запись не
+опубликована, 403 — нет права.
+
+После изменения вызывается действие `custom_sticky_changed( $post_id, $previous )`.
